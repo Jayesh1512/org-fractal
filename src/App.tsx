@@ -7,7 +7,7 @@ import TeamList from "./components/TeamList";
 import FractalMap from "./components/FractalMap";
 import DetailPanel from "./components/DetailPanel";
 
-const POLL_MS = 15000;
+const POLL_MS = 5000;
 
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
