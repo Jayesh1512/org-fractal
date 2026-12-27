@@ -1,5 +1,15 @@
 import type { Org, Team, Member, Task } from "../types";
 import type { ActivityItem } from "../lib/api";
+import { LiquidGauge, type Look } from "pulse-blood-ui/react";
+
+/** The obsidian-gold theme for pulse pieces (shared shape with Header). */
+const PULSE_LOOK: Look = {
+  accent: "#D4AF37",
+  bright: "#F4F4F5",
+  text: "#F4F4F5",
+  soft: "#3F3F46",
+  muted: "#A1A1AA",
+};
 import {
   findMember,
   findTask,
@@ -219,24 +229,7 @@ function MemberDetail({ org, member }: { org: Org; member: Member }) {
       </div>
 
       <div className="mt-2 flex items-center gap-3 border border-pewter2 bg-pewter p-3">
-        <div className="relative h-14 w-14 shrink-0">
-          <svg viewBox="0 0 40 40" className="h-14 w-14 -rotate-90">
-            <circle cx="20" cy="20" r="16" fill="none" stroke="#3F3F46" strokeWidth="5" />
-            <circle
-              cx="20"
-              cy="20"
-              r="16"
-              fill="none"
-              stroke="#D4AF37"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeDasharray={`${(pct / 100) * 100.5} 100.5`}
-            />
-          </svg>
-          <span className="absolute inset-0 flex items-center justify-center text-[15px] font-semibold text-zinc-100">
-            {pct}
-          </span>
-        </div>
+        <LiquidGauge value={pct} label={`${pct}%`} look={PULSE_LOOK} scale={0.25} />
         <div>
           <div className="text-[13px] font-medium text-zinc-100">Daily progress</div>
           <div className="text-[12px] text-zinc-400">
