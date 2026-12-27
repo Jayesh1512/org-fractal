@@ -34,8 +34,12 @@ export interface ActivityFeed {
   items: ActivityItem[];
 }
 
-const env = (import.meta as unknown as { env?: { VITE_API_BASE?: string } }).env;
+const env = (import.meta as unknown as { env?: { VITE_API_BASE?: string; VITE_API_TOKEN?: string } }).env;
 const API_BASE = env?.VITE_API_BASE ?? "http://localhost:8080";
+/** Optional read token, baked at build time (VITE_API_TOKEN). Used when the
+ *  backend runs with REQUIRE_AUTH=true. Bake a READ-ONLY role token (monitor):
+ *  anything stronger would ship write power to every visitor's browser. */
+const API_TOKEN = env?.VITE_API_TOKEN || undefined;
 const TIMEOUT_MS = 3000;
 
 /** The Org shape the backend must return; a guard against a bad payload. */
@@ -49,7 +53,12 @@ async function getJson<T>(path: string): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(`${API_BASE}${path}`, { signal: controller.signal });
+    const headers: Record<string, string> = {};
+    if (API_TOKEN) headers.Authorization = `Bearer ${API_TOKEN}`;
+    const res = await fetch(`${API_BASE}${path}`, {
+      signal: controller.signal,
+      headers,
+    });
     if (!res.ok) {
       throw new Error(`GET ${path} failed: ${res.status}`);
     }
