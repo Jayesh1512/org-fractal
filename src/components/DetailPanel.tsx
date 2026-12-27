@@ -1,4 +1,5 @@
 import type { Org, Team, Member, Task } from "../types";
+import type { ActivityItem } from "../lib/api";
 import {
   findMember,
   findTask,
@@ -18,6 +19,8 @@ interface Props {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onFocus: (id: string) => void;
+  /** Real feed rows from the backend; absent when the API is down. */
+  activity?: ActivityItem[];
 }
 
 export default function DetailPanel({
@@ -25,6 +28,7 @@ export default function DetailPanel({
   selectedId,
   onSelect,
   onFocus,
+  activity,
 }: Props) {
   const team = selectedId ? findTeam(org, selectedId) : undefined;
   const member = selectedId ? findMember(org, selectedId) : undefined;
@@ -54,7 +58,7 @@ export default function DetailPanel({
         ) : task ? (
           <TaskDetail org={org} task={task} />
         ) : (
-          <Overview org={org} onSelect={onSelect} onFocus={onFocus} />
+          <Overview org={org} onSelect={onSelect} onFocus={onFocus} activity={activity} />
         )}
       </div>
     </aside>
@@ -341,10 +345,12 @@ function Overview({
   org,
   onSelect,
   onFocus,
+  activity,
 }: {
   org: Org;
   onSelect: (id: string) => void;
   onFocus: (id: string) => void;
+  activity?: ActivityItem[];
 }) {
   const totalTasks = org.teams.reduce(
     (a, t) => a + t.members.reduce((b, m) => b + m.tasks.length, 0),
@@ -406,28 +412,40 @@ function Overview({
       </div>
 
       <SectionTitle>Activity stream</SectionTitle>
-      <ActivityStream org={org} />
+      <ActivityStream org={org} activity={activity} />
     </div>
   );
 }
 
-function ActivityStream({ org }: { org: Org }) {
+function ActivityStream({ org, activity }: { org: Org; activity?: ActivityItem[] }) {
   const lines: Array<{ time: string; text: string; tone: "ok" | "info" | "warn" }> = [];
-  const now = new Date();
-  const fmt = (d: Date) => d.toTimeString().slice(0, 5);
 
-  org.teams.forEach((t, ti) => {
-    t.members.slice(0, 2).forEach((m, mi) => {
-      const tk = m.tasks.find((x) => x.status === "in-progress") ?? m.tasks[0];
-      if (tk) {
-        lines.push({
-          time: fmt(new Date(now.getTime() - (ti * 9 + mi * 3) * 60000)),
-          text: `${m.name} · ${tk.title.toLowerCase()}`,
-          tone: tk.status === "blocked" ? "warn" : mi === 0 ? "ok" : "info",
-        });
-      }
+  if (activity && activity.length > 0) {
+    // Live rows from the backend's activity-feed module, newest first.
+    activity.forEach((item) => {
+      lines.push({
+        time: new Date(item.ts).toTimeString().slice(0, 5),
+        text: item.message,
+        tone: item.kind.includes("blocked") ? "warn" : "info",
+      });
     });
-  });
+  } else if (!activity) {
+    // Offline fallback: derived lines from the Org, as before.
+    const now = new Date();
+    const fmt = (d: Date) => d.toTimeString().slice(0, 5);
+    org.teams.forEach((t, ti) => {
+      t.members.slice(0, 2).forEach((m, mi) => {
+        const tk = m.tasks.find((x) => x.status === "in-progress") ?? m.tasks[0];
+        if (tk) {
+          lines.push({
+            time: fmt(new Date(now.getTime() - (ti * 9 + mi * 3) * 60000)),
+            text: `${m.name} · ${tk.title.toLowerCase()}`,
+            tone: tk.status === "blocked" ? "warn" : mi === 0 ? "ok" : "info",
+          });
+        }
+      });
+    });
+  }
 
   return (
     <div className="border border-pewter2 bg-[#101013] p-3 font-mono text-[11px] leading-relaxed">
@@ -448,7 +466,9 @@ function ActivityStream({ org }: { org: Org }) {
         </div>
       ))}
       <div className="mt-1 flex gap-2">
-        <span className="shrink-0 text-zinc-500">{fmt(now)}</span>
+        <span className="shrink-0 text-zinc-500">
+          {new Date().toTimeString().slice(0, 5)}
+        </span>
         <span className="text-gold">▍</span>
       </div>
     </div>

@@ -1,30 +1,66 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { org as seedOrg } from "./data/mockData";
+import { getActivity, getOrg, type ActivityItem } from "./lib/api";
 import { filterOrg, findMember, findTeam, memberOf } from "./lib/utils";
 import Header from "./components/Header";
 import TeamList from "./components/TeamList";
 import FractalMap from "./components/FractalMap";
 import DetailPanel from "./components/DetailPanel";
 
+const POLL_MS = 15000;
+
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [showPeople, setShowPeople] = useState(true);
   const [showAgents, setShowAgents] = useState(true);
+  const [fetchedOrg, setFetchedOrg] = useState(seedOrg);
+  const [activity, setActivity] = useState<ActivityItem[] | undefined>(undefined);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function poll() {
+      try {
+        const [nextOrg, feed] = await Promise.all([
+          getOrg(),
+          // A feed failure must not demote a working org to demo mode.
+          getActivity(10).catch(() => null),
+        ]);
+        if (cancelled) return;
+        setFetchedOrg(nextOrg);
+        setActivity(feed ? feed.items : undefined);
+        setLive(true);
+      } catch {
+        if (cancelled) return;
+        setFetchedOrg(seedOrg);
+        setActivity(undefined);
+        setLive(false);
+      }
+    }
+
+    poll();
+    const timer = window.setInterval(poll, POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
 
   const org = useMemo(
-    () => filterOrg(seedOrg, showPeople, showAgents),
-    [showPeople, showAgents]
+    () => filterOrg(fetchedOrg, showPeople, showAgents),
+    [fetchedOrg, showPeople, showAgents]
   );
 
   const focusLabel = useMemo(() => {
     if (!selectedId) return "all";
-    const team = findTeam(seedOrg, selectedId);
+    const team = findTeam(fetchedOrg, selectedId);
     if (team) return team.name;
-    const member = findMember(seedOrg, selectedId);
-    if (member) return memberOf(seedOrg, selectedId)?.name ?? member.name;
+    const member = findMember(fetchedOrg, selectedId);
+    if (member) return memberOf(fetchedOrg, selectedId)?.name ?? member.name;
     return "all";
-  }, [selectedId]);
+  }, [fetchedOrg, selectedId]);
 
   function handleSelect(id: string | null) {
     setSelectedId(id);
@@ -69,6 +105,11 @@ export default function App() {
               <span className="text-[11px] text-zinc-400">
                 wheel to zoom, drag to pan
               </span>
+              {!live && (
+                <span className="border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-500">
+                  live data unavailable — showing demo data
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-1">
@@ -103,6 +144,7 @@ export default function App() {
           selectedId={selectedId}
           onSelect={handleSelect}
           onFocus={handleFocus}
+          activity={activity}
         />
       </div>
 
