@@ -33,6 +33,15 @@ function memberValue(m: Member): number {
   return m.tasks.reduce((a, tk) => a + (priorityWeight[tk.priority] ?? 2), 0);
 }
 
+/** Every member keeps a minimum share of the column, so members without
+ *  tasks (freshly added agents, monitors) still render as visible blocks
+ *  instead of collapsing to zero height. */
+const MIN_MEMBER_VALUE = 2;
+
+function memberShare(m: Member): number {
+  return Math.max(memberValue(m), MIN_MEMBER_VALUE);
+}
+
 // Layout constants (px)
 const MARGIN = 18; // around the whole map
 const TEAM_GAP = 14; // between team columns
@@ -74,7 +83,7 @@ export function computeLayout(
       value: t.members.reduce((a, m) => a + memberValue(m), 0),
     });
 
-    const teamValue = t.members.reduce((a, m) => a + memberValue(m), 0) || 1;
+    const teamValue = t.members.reduce((a, m) => a + memberShare(m), 0) || 1;
     const areaTop = ty + HEADER;
     const areaBottom = ty + teamH - SIDE_PAD;
     const areaH = areaBottom - areaTop;
@@ -83,7 +92,7 @@ export function computeLayout(
 
     let cy = areaTop;
     t.members.forEach((m) => {
-      const mv = memberValue(m);
+      const mv = memberShare(m);
       const mh = usable * (mv / teamValue);
       const mx = tx + SIDE_PAD;
       const mw = colW - SIDE_PAD * 2;
