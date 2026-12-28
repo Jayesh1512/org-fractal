@@ -4,6 +4,7 @@ import { PulseLoader, type Look } from "pulse-blood-ui/react";
 interface Props {
   org: Org;
   focusLabel: string;
+  live: boolean;
 }
 
 /** One shared look: the obsidian-gold theme, handed to every pulse piece. */
@@ -30,7 +31,7 @@ function Stat({ value, label, accent }: { value: string; label: string; accent?:
   );
 }
 
-export default function Header({ org, focusLabel }: Props) {
+export default function Header({ org, focusLabel, live }: Props) {
   const people = org.teams.reduce(
     (a, t) => a + t.members.filter((m) => m.type === "person").length,
     0
@@ -78,9 +79,13 @@ export default function Header({ org, focusLabel }: Props) {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div
+        className={`flex items-center gap-2 transition-opacity ${
+          live ? "" : "opacity-30"
+        }`}
+      >
         <PulseLoader label="live" look={LOOK} scale={0.14} />
-        <span className="text-[11px] text-zinc-400">live</span>
+        <span className="text-[11px] text-zinc-400">{live ? "live" : "stale"}</span>
       </div>
     </header>
   );

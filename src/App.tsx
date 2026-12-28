@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { org as seedOrg } from "./data/mockData";
 import { getActivity, getOrg, type ActivityItem } from "./lib/api";
 import { filterOrg, findMember, findTeam, memberOf } from "./lib/utils";
@@ -17,11 +17,18 @@ export default function App() {
   const [fetchedOrg, setFetchedOrg] = useState(seedOrg);
   const [activity, setActivity] = useState<ActivityItem[] | undefined>(undefined);
   const [live, setLive] = useState(false);
+  /** True once real data has arrived. After that, a failed poll keeps the
+   *  last good org on screen instead of tearing the page back to demo data. */
+  const [everLive, setEverLive] = useState(false);
+  /** A slow response must not stack up behind the next one. */
+  const inFlight = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
 
     async function poll() {
+      if (inFlight.current) return;
+      inFlight.current = true;
       try {
         const [nextOrg, feed] = await Promise.all([
           getOrg(),
@@ -32,11 +39,13 @@ export default function App() {
         setFetchedOrg(nextOrg);
         setActivity(feed ? feed.items : undefined);
         setLive(true);
+        setEverLive(true);
       } catch {
         if (cancelled) return;
-        setFetchedOrg(seedOrg);
-        setActivity(undefined);
+        // Keep the last good org and activity. Only mark the connection dead.
         setLive(false);
+      } finally {
+        inFlight.current = false;
       }
     }
 
@@ -44,6 +53,9 @@ export default function App() {
     const timer = window.setInterval(poll, POLL_MS);
     return () => {
       cancelled = true;
+      // Unblock a poll that is still in flight, so a remount (React
+      // StrictMode double-runs effects in dev) is not ignored by the guard.
+      inFlight.current = false;
       window.clearInterval(timer);
     };
   }, []);
@@ -86,7 +98,7 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col">
-      <Header org={org} focusLabel={focusLabel} />
+      <Header org={org} focusLabel={focusLabel} live={live} />
 
       <div className="flex min-h-0 flex-1">
         <TeamList
@@ -105,9 +117,14 @@ export default function App() {
               <span className="text-[11px] text-zinc-400">
                 wheel to zoom, drag to pan
               </span>
-              {!live && (
+              {!live && !everLive && (
                 <span className="border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-500">
                   live data unavailable — showing demo data
+                </span>
+              )}
+              {!live && everLive && (
+                <span className="border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-500">
+                  connection lost — last known data
                 </span>
               )}
             </div>
