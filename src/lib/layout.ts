@@ -65,8 +65,6 @@ export function computeLayout(
   org.teams.forEach((t, ti) => {
     const tx = MARGIN + ti * (colW + TEAM_GAP);
     const ty = MARGIN;
-    // Poster palette: every team gets a primary, cycled by index.
-    const color = TEAM_PALETTE[ti % TEAM_PALETTE.length];
 
     nodes.push({
       id: t.id,
@@ -78,7 +76,7 @@ export function computeLayout(
       h: teamH,
       depth: 1,
       parentId: "org",
-      color,
+      color: t.color,
       teamId: t.id,
       memberId: null,
       taskId: null,
@@ -111,7 +109,7 @@ export function computeLayout(
         h: mh,
         depth: 2,
         parentId: t.id,
-        color,
+        color: t.color,
         teamId: t.id,
         memberId: m.id,
         taskId: null,
@@ -140,7 +138,7 @@ export function computeLayout(
           h: mh - TASK_PAD * 2,
           depth: 3,
           parentId: m.id,
-          color,
+          color: t.color,
           teamId: t.id,
           memberId: m.id,
           taskId: tk.id,
@@ -158,13 +156,10 @@ export function computeLayout(
   return nodes;
 }
 
-/* Pixel-poster palette: primaries on cream paper. */
-export const TEAM_PALETTE = ["#FF8F2B", "#1F4BFF", "#E8382C"];
-
 export const statusColor: Record<string, string> = {
-  todo: "#E7D3AB",
-  "in-progress": "#1F4BFF",
-  review: "#7A6F5C",
-  done: "#FF8F2B",
-  blocked: "#E8382C",
+  todo: "#3F3F46",
+  "in-progress": "#E4E4E7",
+  review: "#A1A1AA",
+  done: "#D4AF37",
+  blocked: "#D4AF37",
 };

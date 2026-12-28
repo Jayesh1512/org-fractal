@@ -98,10 +98,10 @@ export const memberStatusLabel: Record<string, string> = {
 };
 
 export const memberStatusColor: Record<string, string> = {
-  active: "#FF8F2B",
-  busy: "#1F4BFF",
-  idle: "#D3B983",
-  offline: "#7A6F5C",
+  active: "#D4AF37",
+  busy: "#A1A1AA",
+  idle: "#71717A",
+  offline: "#3F3F46",
 };
 
 export const taskStatusLabel: Record<string, string> = {

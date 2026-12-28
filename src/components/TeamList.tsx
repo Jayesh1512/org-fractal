@@ -87,20 +87,20 @@ export default function TeamList({ org, selectedId, onSelect, onFocus }: Props) 
 
 function Legend() {
   const rows: Array<{ swatch: React.ReactNode; label: string }> = [
-    { swatch: <span className="h-2.5 w-2.5 bg-[#FF8F2B]/60" />, label: "Person" },
+    { swatch: <span className="h-2.5 w-2.5 bg-pewter3" />, label: "Person" },
     {
       swatch: (
-        <span className="relative h-2.5 w-2.5 bg-[#FF8F2B]/30">
-          <span className="absolute right-0 top-0 h-[3px] w-[3px] bg-[#1F4BFF]" />
+        <span className="relative h-2.5 w-2.5 bg-pewter3">
+          <span className="absolute right-0 top-0 h-[3px] w-[3px] bg-gold" />
         </span>
       ),
       label: "Agent",
     },
     { swatch: <span className="h-2.5 w-2.5 bg-gold" />, label: "Done" },
-    { swatch: <span className="h-2.5 w-2.5 bg-[#1F4BFF]" />, label: "In progress" },
+    { swatch: <span className="h-2.5 w-2.5 bg-zinc-200" />, label: "In progress" },
     {
       swatch: (
-        <span className="h-2.5 w-2.5 border border-dashed border-[#E8382C] bg-transparent" />
+        <span className="h-2.5 w-2.5 border border-dashed border-gold bg-transparent" />
       ),
       label: "Blocked",
     },
@@ -118,7 +118,7 @@ function Legend() {
         ))}
       </div>
       <p className="mt-3 border-t border-pewter2 pt-2 text-[11px] leading-snug text-zinc-300">
-        The thin bar shows daily progress. Zoom in to reveal tasks.
+        A gold bar shows daily progress. Zoom in to reveal tasks.
       </p>
     </div>
   );

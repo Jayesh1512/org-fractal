@@ -6,13 +6,13 @@ interface Props {
   focusLabel: string;
 }
 
-/** One shared look: the pixel-poster theme, handed to every pulse piece. */
+/** One shared look: the obsidian-gold theme, handed to every pulse piece. */
 const LOOK: Look = {
-  accent: "#FF8F2B",
-  bright: "#E8382C",
-  text: "#07080F",
-  soft: "#E7D3AB",
-  muted: "#7A6F5C",
+  accent: "#D4AF37",
+  bright: "#F4F4F5",
+  text: "#F4F4F5",
+  soft: "#3F3F46",
+  muted: "#A1A1AA",
 };
 
 function Stat({ value, label, accent }: { value: string; label: string; accent?: boolean }) {

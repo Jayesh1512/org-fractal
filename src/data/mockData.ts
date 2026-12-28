@@ -150,9 +150,9 @@ function team(
 const org: Org = {
   name: "AntSeed Operations",
   teams: [
-    team("Ravi", "Outbound pipeline", "#FF8F2B", "Ravi", [0, 3], [0, 1], 1),
-    team("JC", "Data and enrichment", "#1F4BFF", "JC", [1, 5], [2, 3], 2),
-    team("JS", "Infrastructure", "#E8382C", "JS", [2, 4, 6], [4, 5], 3),
+    team("Ravi", "Outbound pipeline", "#52525B", "Ravi", [0, 3], [0, 1], 1),
+    team("JC", "Data and enrichment", "#47474E", "JC", [1, 5], [2, 3], 2),
+    team("JS", "Infrastructure", "#3C3C43", "JS", [2, 4, 6], [4, 5], 3),
   ],
 };
 

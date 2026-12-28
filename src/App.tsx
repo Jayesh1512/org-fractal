@@ -184,7 +184,7 @@ function Toggle({
             ? "h-1.5 w-1.5 rounded-full"
             : "h-1.5 w-1.5 rotate-45"
         }
-        style={{ background: active ? "#FF8F2B" : "currentColor" }}
+        style={{ background: active ? "#D4AF37" : "currentColor" }}
       />
       {label}
     </button>
