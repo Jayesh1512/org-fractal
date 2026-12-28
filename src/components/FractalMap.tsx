@@ -154,7 +154,7 @@ export default function FractalMap({
                 width={n.w}
                 height={n.h}
                 fill={withAlpha(n.color, 0.30)}
-                stroke="#52525B"
+                stroke="#07080F"
                 strokeWidth={1.5}
               />
             ))}
@@ -188,8 +188,8 @@ export default function FractalMap({
                     y={n.y}
                     width={n.w}
                     height={n.h}
-                    fill={isAgent ? withAlpha(n.color, 0.85) : n.color}
-                    stroke="rgba(244,244,245,0.30)"
+                    fill={isAgent ? withAlpha(n.color, 0.6) : withAlpha(n.color, 0.9)}
+                    stroke="rgba(7,8,15,0.8)"
                     strokeWidth={1.5}
                   />
 
@@ -200,7 +200,7 @@ export default function FractalMap({
                       y={n.y + n.h - 4}
                       width={Math.max(0, (n.w - 2) * (progress / 100))}
                       height={3}
-                      fill="#D4AF37"
+                      fill="#07080F"
                     />
                   )}
 
@@ -211,7 +211,7 @@ export default function FractalMap({
                       y={n.y + 3}
                       width={5}
                       height={5}
-                      fill="#D4AF37"
+                      fill="#1F4BFF"
                     />
                   )}
 
@@ -227,10 +227,10 @@ export default function FractalMap({
                         y={n.y + n.h / 2 + (isAgent ? fs * 0.2 : 0)}
                         textAnchor="middle"
                         dominantBaseline="central"
-                        fill="#F4F4F5"
+                        fill="#07080F"
                         fontSize={fs}
                         fontWeight={600}
-                        stroke="#18181B"
+                        stroke="#FFF0DC"
                         strokeWidth={2.5}
                         strokeLinejoin="round"
                         paintOrder="stroke"
@@ -249,7 +249,7 @@ export default function FractalMap({
                       width={n.w + 3}
                       height={n.h + 3}
                       fill="none"
-                      stroke={isSelected ? "#D4AF37" : "rgba(244,244,245,0.4)"}
+                      stroke={isSelected ? "#E8382C" : "rgba(7,8,15,0.45)"}
                       strokeWidth={isSelected ? 2.5 : 1.5}
                     />
                   )}
@@ -271,13 +271,13 @@ export default function FractalMap({
                     y={n.y}
                     width={Math.max(2, n.w)}
                     height={Math.max(2, n.h)}
-                    fill={blocked ? "none" : statusColor[n.status ?? "todo"] ?? "#3F3F46"}
+                    fill={blocked ? "none" : statusColor[n.status ?? "todo"] ?? "#E7D3AB"}
                     stroke={
                       blocked
-                        ? "#D4AF37"
+                        ? "#E8382C"
                         : isSelected
-                        ? "#D4AF37"
-                        : "rgba(244,244,245,0.18)"
+                        ? "#E8382C"
+                        : "rgba(7,8,15,0.25)"
                     }
                     strokeWidth={blocked || isSelected ? 1.5 : 0.5}
                     strokeDasharray={blocked ? "2 2" : undefined}
@@ -316,7 +316,7 @@ export default function FractalMap({
                   x={n.x + n.w / 2}
                   y={n.y + 22}
                   textAnchor="middle"
-                  fill="#F4F4F5"
+                  fill="#07080F"
                   fontSize={16}
                   fontWeight={700}
                   style={{ pointerEvents: "none" }}
@@ -327,7 +327,7 @@ export default function FractalMap({
                   x={n.x + n.w / 2}
                   y={n.y + 40}
                   textAnchor="middle"
-                  fill="#A1A1AA"
+                  fill="#7A6F5C"
                   fontSize={11}
                   fontWeight={500}
                   style={{ pointerEvents: "none" }}

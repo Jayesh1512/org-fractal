@@ -2,13 +2,13 @@ import type { Org, Team, Member, Task } from "../types";
 import type { ActivityItem } from "../lib/api";
 import { LiquidGauge, type Look } from "pulse-blood-ui/react";
 
-/** The obsidian-gold theme for pulse pieces (shared shape with Header). */
+/** The pixel-poster theme for pulse pieces (shared shape with Header). */
 const PULSE_LOOK: Look = {
-  accent: "#D4AF37",
-  bright: "#F4F4F5",
-  text: "#F4F4F5",
-  soft: "#3F3F46",
-  muted: "#A1A1AA",
+  accent: "#FF8F2B",
+  bright: "#E8382C",
+  text: "#07080F",
+  soft: "#E7D3AB",
+  muted: "#7A6F5C",
 };
 import {
   findMember,
@@ -192,7 +192,7 @@ function MemberDetail({ org, member }: { org: Org; member: Member }) {
       <div className="flex items-start gap-3">
         <span
           className="flex h-9 w-9 shrink-0 items-center justify-center text-[13px] font-semibold text-zinc-100"
-          style={{ background: team?.color ?? "#52525B" }}
+          style={{ background: team?.color ?? "#7A6F5C" }}
         >
           {member.type === "agent" ? "◆" : member.name[0]}
         </span>
@@ -293,7 +293,7 @@ function TaskDetail({ org, task }: { org: Org; task: Task }) {
         <div className="mt-1.5 flex items-center gap-2">
           <span
             className="flex h-6 w-6 items-center justify-center text-[10px] font-semibold text-zinc-100"
-            style={{ background: team?.color ?? "#52525B" }}
+            style={{ background: team?.color ?? "#7A6F5C" }}
           >
             {owner?.type === "agent" ? "◆" : (owner?.name[0] ?? "?")}
           </span>
@@ -441,7 +441,7 @@ function ActivityStream({ org, activity }: { org: Org; activity?: ActivityItem[]
   }
 
   return (
-    <div className="border border-pewter2 bg-[#101013] p-3 font-mono text-[11px] leading-relaxed">
+    <div className="border border-pewter2 bg-[#FFF7E6] p-3 font-mono text-[11px] leading-relaxed">
       {lines.map((l, i) => (
         <div key={i} className="flex gap-2">
           <span className="shrink-0 text-zinc-500">{l.time}</span>

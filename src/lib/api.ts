@@ -5,6 +5,7 @@
  * wrapper. Error responses are `{ error: { code, message } }`.
  */
 import type { Org } from "../types";
+import { TEAM_PALETTE } from "./layout";
 
 /** Header totals, from GET /api/stats (the stats module's OrgStats). */
 export interface OrgStats {
@@ -74,6 +75,11 @@ export async function getOrg(): Promise<Org> {
   if (!isOrg(org)) {
     throw new Error("GET /api/org returned an unexpected payload");
   }
+  // Poster theme: every team gets a primary color, cycled by index. The seed's
+  // own colors are ignored so the map and the panels always agree.
+  org.teams.forEach((t, i) => {
+    t.color = TEAM_PALETTE[i % TEAM_PALETTE.length];
+  });
   return org;
 }
 

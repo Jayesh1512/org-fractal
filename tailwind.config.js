@@ -4,13 +4,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: "#18181B",
-        pewter: "#27272A",
-        pewter2: "#3F3F46",
-        pewter3: "#52525B",
-        gold: "#D4AF37",
-        goldSoft: "#C9A227",
-        goldDeep: "#A8862A",
+        /* Pixel-poster theme: cream paper, ink, three primaries. */
+        obsidian: "#FFF0DC", // page paper
+        pewter: "#F8E9CD", // raised surface
+        pewter2: "#E7D3AB", // hairline borders
+        pewter3: "#D3B983", // hover borders
+        gold: "#FF8F2B", // primary accent (orange)
+        goldSoft: "#E86F17",
+        goldDeep: "#C9610F",
+        ink: "#07080F",
+        posterRed: "#E8382C",
+        posterBlue: "#1F4BFF",
+        /* Inverted zinc scale: the components were written dark-theme, so the
+           same class names now mean light-theme values. */
+        zinc: {
+          100: "#07080F",
+          200: "#26221B",
+          300: "#4A4237",
+          400: "#7A6F5C",
+          500: "#9A8E77",
+          600: "#B8AA8E",
+          700: "#E7D3AB",
+          800: "#F8E9CD",
+          900: "#FFF7E6",
+        },
       },
       fontFamily: {
         sans: [
@@ -30,7 +47,7 @@ export default {
         ],
       },
       boxShadow: {
-        lift: "0 2px 8px rgba(0,0,0,0.35), 0 12px 32px rgba(0,0,0,0.28)",
+        lift: "0 2px 0 rgba(7,8,15,0.16), 0 10px 24px rgba(7,8,15,0.10)",
       },
     },
   },
