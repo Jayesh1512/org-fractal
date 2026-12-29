@@ -32,6 +32,7 @@ export interface Team {
   name: string;
   tagline: string;
   color: string;
+  /** Member id of the team's lead from /api/org (bundled demo data uses the display name). */
   lead: string;
   members: Member[];
 }

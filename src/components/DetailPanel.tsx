@@ -16,6 +16,7 @@ import {
   findTeam,
   memberOf,
   taskOwner,
+  teamLead,
   teamStats,
   memberStatusColor,
   memberStatusLabel,
@@ -95,7 +96,7 @@ function TeamDetail({
   onFocus: (id: string) => void;
 }) {
   const s = teamStats(team);
-  const lead = team.members.find((m) => m.id === team.lead) ?? team.members.find((m) => m.role === "lead");
+  const lead = teamLead(team);
   return (
     <div className="px-4 py-4">
       <div className="flex items-start gap-3">
@@ -108,7 +109,7 @@ function TeamDetail({
             {team.name}
           </h2>
           <p className="text-[12px] text-zinc-400">{team.tagline}</p>
-          <p className="mt-0.5 text-[11px] text-zinc-600">led by {lead?.name ?? team.lead}</p>
+          <p className="mt-0.5 text-[11px] text-zinc-600">led by {lead?.name ?? "no lead"}</p>
         </div>
       </div>
 
@@ -152,7 +153,14 @@ function TeamDetail({
                     style={{ background: memberStatusColor[m.status] }}
                   />
                 </div>
-                <div className="truncate text-[11px] text-zinc-400">{m.role}</div>
+                <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+                  <span className="truncate">{m.role}</span>
+                  {lead?.id === m.id || m.role === "lead" ? (
+                    <span className="shrink-0 border border-gold/40 bg-gold/10 px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-gold">
+                      lead
+                    </span>
+                  ) : null}
+                </div>
                 <div className="mt-1 flex items-center gap-1.5">
                   <div className="h-[3px] flex-1 overflow-hidden bg-pewter2">
                     <div className="h-full bg-gold" style={{ width: `${pct}%` }} />
@@ -206,9 +214,14 @@ function MemberDetail({ org, member }: { org: Org; member: Member }) {
               {member.type === "agent" ? "agent" : "person"}
             </span>
           </div>
-          <div className="text-[11px] text-zinc-400">
-            {member.role}
-            {team ? ` · ${team.name}` : ""}
+          <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span>{member.role}</span>
+            {member.role === "lead" ? (
+              <span className="border border-gold/40 bg-gold/10 px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-gold">
+                lead
+              </span>
+            ) : null}
+            {team ? <span>{`· ${team.name}`}</span> : null}
           </div>
         </div>
         <span className="ml-auto flex items-center gap-1.5 border border-pewter2 bg-pewter px-2 py-1">

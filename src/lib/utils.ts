@@ -29,6 +29,22 @@ export function findTeam(org: Org, id: string): Team | undefined {
   return org.teams.find((t) => t.id === id);
 }
 
+/**
+ * The team's lead member. The live API sends team.lead as a member id; the
+ * bundled demo data uses a display name, so match id first, then name, then
+ * the first member whose role is "lead".
+ */
+export function teamLead(team: Team): Member | undefined {
+  const raw = (team.lead ?? "").trim();
+  if (raw) {
+    const byId = team.members.find((m) => m.id === raw);
+    if (byId) return byId;
+    const byName = team.members.find((m) => m.name === raw);
+    if (byName) return byName;
+  }
+  return team.members.find((m) => m.role === "lead");
+}
+
 export function findMember(org: Org, id: string): Member | undefined {
   for (const t of org.teams) {
     const m = t.members.find((x) => x.id === id);

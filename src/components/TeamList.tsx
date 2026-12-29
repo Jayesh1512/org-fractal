@@ -1,5 +1,5 @@
 import type { Org } from "../types";
-import { teamStats, withAlpha } from "../lib/utils";
+import { teamLead, teamStats, withAlpha } from "../lib/utils";
 
 interface Props {
   org: Org;
@@ -18,6 +18,7 @@ export default function TeamList({ org, selectedId, onSelect, onFocus }: Props) 
       <div className="flex-1 overflow-y-auto px-3 pb-2">
         {org.teams.map((t) => {
           const s = teamStats(t);
+          const lead = teamLead(t);
           const active = selectedId === t.id;
           return (
             <button
@@ -44,6 +45,9 @@ export default function TeamList({ org, selectedId, onSelect, onFocus }: Props) 
               </div>
               <div className="mt-0.5 truncate text-left text-[11px] text-zinc-300">
                 {t.tagline}
+              </div>
+              <div className="mt-0.5 truncate text-left text-[11px] text-zinc-500">
+                Lead: {lead?.name ?? "no lead"}
               </div>
 
               <div className="mt-2.5 flex items-center gap-2">
