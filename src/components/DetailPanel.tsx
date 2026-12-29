@@ -429,10 +429,14 @@ function ActivityStream({ org, activity }: { org: Org; activity?: ActivityItem[]
 
   if (activity && activity.length > 0) {
     // Live rows from the backend's activity-feed module, newest first.
+    const label = (message: string) =>
+      message
+        .replace(/\bmem[-_][A-Za-z0-9_-]+\b/g, (id) => findMember(org, id)?.name ?? id)
+        .replace(/\bteam-[a-z0-9-]+\b/g, (id) => findTeam(org, id)?.name ?? id);
     activity.forEach((item) => {
       lines.push({
         time: new Date(item.ts).toTimeString().slice(0, 5),
-        text: item.message,
+        text: label(item.message),
         tone: item.kind.includes("blocked") ? "warn" : "info",
       });
     });
