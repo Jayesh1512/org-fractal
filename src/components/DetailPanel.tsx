@@ -95,6 +95,7 @@ function TeamDetail({
   onFocus: (id: string) => void;
 }) {
   const s = teamStats(team);
+  const lead = team.members.find((m) => m.id === team.lead) ?? team.members.find((m) => m.role === "lead");
   return (
     <div className="px-4 py-4">
       <div className="flex items-start gap-3">
@@ -107,7 +108,7 @@ function TeamDetail({
             {team.name}
           </h2>
           <p className="text-[12px] text-zinc-400">{team.tagline}</p>
-          <p className="mt-0.5 text-[11px] text-zinc-600">led by {team.lead}</p>
+          <p className="mt-0.5 text-[11px] text-zinc-600">led by {lead?.name ?? team.lead}</p>
         </div>
       </div>
 
