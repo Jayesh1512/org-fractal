@@ -1,4 +1,5 @@
 import type { Org, Member } from "../types";
+import { teamLead } from "./utils";
 
 export type MapNodeKind = "org" | "team" | "person" | "agent" | "task";
 
@@ -20,6 +21,8 @@ export interface MapNode {
   progress?: number;
   status?: string;
   type?: "person" | "agent";
+  /** True for the team's lead / manager member node. */
+  isLead?: boolean;
 }
 
 const priorityWeight: Record<string, number> = {
@@ -84,6 +87,7 @@ export function computeLayout(
     });
 
     const teamValue = t.members.reduce((a, m) => a + memberShare(m), 0) || 1;
+    const leadId = teamLead(t)?.id ?? null;
     const areaTop = ty + HEADER;
     const areaBottom = ty + teamH - SIDE_PAD;
     const areaH = areaBottom - areaTop;
@@ -116,6 +120,7 @@ export function computeLayout(
         value: mv,
         progress,
         type: m.type,
+        isLead: m.id === leadId || m.role === "lead",
       });
 
       // tasks laid out horizontally inside the member

@@ -104,6 +104,7 @@ function Legend() {
       label: "Agent",
     },
     { swatch: <span className="h-2.5 w-2.5 bg-gold" />, label: "Done" },
+    { swatch: <span className="h-2.5 w-2.5 border-2 border-gold bg-transparent" />, label: "Team lead" },
     { swatch: <span className="h-2.5 w-2.5 bg-zinc-200" />, label: "In progress" },
     {
       swatch: (

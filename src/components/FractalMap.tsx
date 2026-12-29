@@ -164,6 +164,7 @@ export default function FractalMap({
             .filter((n) => n.kind === "person" || n.kind === "agent")
             .map((n) => {
               const isAgent = n.kind === "agent";
+              const isLead = !!n.isLead;
               const isSelected = n.id === selectedId;
               const isHover = n.id === hoverId;
               const progress = n.progress ?? 0;
@@ -189,8 +190,8 @@ export default function FractalMap({
                     width={n.w}
                     height={n.h}
                     fill={isAgent ? withAlpha(n.color, 0.85) : n.color}
-                    stroke="rgba(244,244,245,0.30)"
-                    strokeWidth={1.5}
+                    stroke={isLead ? "#D4AF37" : "rgba(244,244,245,0.30)"}
+                    strokeWidth={isLead ? 2.5 : 1.5}
                   />
 
                   {/* progress bar */}
@@ -213,6 +214,25 @@ export default function FractalMap({
                       height={5}
                       fill="#D4AF37"
                     />
+                  )}
+
+                  {/* team lead badge */}
+                  {isLead && n.h > 22 && n.w > 38 && (
+                    <g style={{ pointerEvents: "none" }}>
+                      <rect x={n.x + 4} y={n.y + 4} width={28} height={11} fill="#D4AF37" />
+                      <text
+                        x={n.x + 18}
+                        y={n.y + 9.5}
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fontSize={7}
+                        fontWeight={700}
+                        letterSpacing={0.4}
+                        fill="#09090B"
+                      >
+                        LEAD
+                      </text>
+                    </g>
                   )}
 
                   {/* label */}
