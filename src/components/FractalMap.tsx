@@ -18,6 +18,24 @@ interface TooltipState {
   y: number;
 }
 
+/** Wrap a member name into lines that fit the card width at this font size. */
+function wrapLabel(name: string, maxWidth: number, fontSize: number): string[] {
+  const words = name.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length * fontSize * 0.56 <= maxWidth || !current) {
+      current = next;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 export default function FractalMap({
   org,
   selectedId,
@@ -235,16 +253,32 @@ export default function FractalMap({
                     </g>
                   )}
 
-                  {/* label */}
+                  {/* label: full member name, wrapped to fit the card */}
                   {(() => {
-                    const fs = Math.max(9, Math.min(13, Math.min(n.w, n.h) * 0.26));
-                    const label = n.name.split(" ")[0];
-                    const fits =
-                      label.length * fs * 0.6 <= n.w - 6 && fs * 1.5 <= n.h - 8;
-                    return fits ? (
+                    const maxW = n.w - 12;
+                    if (maxW < 24 || n.h < 16) return null;
+                    const startFs = Math.max(8, Math.min(13, Math.min(n.w, n.h) * 0.26));
+                    let chosen: { fs: number; lines: string[] } | null = null;
+                    for (let fs = startFs; fs >= 8; fs -= 0.5) {
+                      const lines = wrapLabel(n.name, maxW, fs);
+                      const lh = fs * 1.15;
+                      if (
+                        lines.every((l) => l.length * fs * 0.56 <= maxW) &&
+                        lines.length * lh <= n.h - 6
+                      ) {
+                        chosen = { fs, lines };
+                        break;
+                      }
+                    }
+                    if (!chosen) return null;
+                    const { fs, lines } = chosen;
+                    const lh = fs * 1.15;
+                    const firstY =
+                      n.y + n.h / 2 - ((lines.length - 1) * lh) / 2 + (isLead ? 5 : 0);
+                    return (
                       <text
                         x={n.x + n.w / 2}
-                        y={n.y + n.h / 2 + (isAgent ? fs * 0.2 : 0)}
+                        y={firstY}
                         textAnchor="middle"
                         dominantBaseline="central"
                         fill="#F4F4F5"
@@ -256,9 +290,13 @@ export default function FractalMap({
                         paintOrder="stroke"
                         style={{ pointerEvents: "none" }}
                       >
-                        {label}
+                        {lines.map((line, i) => (
+                          <tspan key={i} x={n.x + n.w / 2} y={firstY + i * lh}>
+                            {line}
+                          </tspan>
+                        ))}
                       </text>
-                    ) : null;
+                    );
                   })()}
 
                   {/* selection + hover outline */}
