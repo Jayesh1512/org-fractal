@@ -1,5 +1,5 @@
 import type { Org } from "../types";
-import { teamLead, teamStats, withAlpha } from "../lib/utils";
+import { teamLead, leadFirstMembers, teamStats, withAlpha } from "../lib/utils";
 
 interface Props {
   org: Org;
@@ -72,7 +72,7 @@ export default function TeamList({ org, selectedId, onSelect, onFocus }: Props) 
                   </span>
                 )}
                 <span className="ml-auto flex">
-                  {t.members.slice(0, 5).map((m) => (
+                  {leadFirstMembers(t).slice(0, 5).map((m) => (
                     <span
                       key={m.id}
                       className="ml-0.5 h-2 w-2 first:ml-0"

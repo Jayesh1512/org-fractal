@@ -17,6 +17,7 @@ import {
   memberOf,
   taskOwner,
   teamLead,
+  leadFirstMembers,
   teamStats,
   memberStatusColor,
   memberStatusLabel,
@@ -129,7 +130,7 @@ function TeamDetail({
 
       <SectionTitle>Members</SectionTitle>
       <div className="space-y-1">
-        {team.members.map((m) => {
+        {leadFirstMembers(team).map((m) => {
           const pct = m.dailyGoal
             ? Math.round((m.dailyDone / m.dailyGoal) * 100)
             : 0;

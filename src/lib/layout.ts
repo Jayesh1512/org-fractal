@@ -1,5 +1,5 @@
 import type { Org, Member } from "../types";
-import { teamLead } from "./utils";
+import { teamLead, leadFirstMembers } from "./utils";
 
 export type MapNodeKind = "org" | "team" | "person" | "agent" | "task";
 
@@ -95,7 +95,7 @@ export function computeLayout(
     const usable = Math.max(0, areaH - gaps);
 
     let cy = areaTop;
-    t.members.forEach((m) => {
+    leadFirstMembers(t).forEach((m) => {
       const mv = memberShare(m);
       const mh = usable * (mv / teamValue);
       const mx = tx + SIDE_PAD;

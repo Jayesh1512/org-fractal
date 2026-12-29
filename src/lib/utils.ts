@@ -45,6 +45,13 @@ export function teamLead(team: Team): Member | undefined {
   return team.members.find((m) => m.role === "lead");
 }
 
+/** The team's members with the lead / manager first, then everyone else in their existing order. */
+export function leadFirstMembers(team: Team): Member[] {
+  const lead = teamLead(team);
+  if (!lead) return team.members;
+  return [lead, ...team.members.filter((m) => m.id !== lead.id)];
+}
+
 export function findMember(org: Org, id: string): Member | undefined {
   for (const t of org.teams) {
     const m = t.members.find((x) => x.id === id);
