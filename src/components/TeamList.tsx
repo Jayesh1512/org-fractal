@@ -46,8 +46,11 @@ export default function TeamList({ org, selectedId, onSelect, onFocus }: Props) 
               <div className="mt-0.5 truncate text-left text-[11px] text-zinc-300">
                 {t.tagline}
               </div>
-              <div className="mt-0.5 truncate text-left text-[11px] text-zinc-500">
-                Lead: {lead?.name ?? "no lead"}
+              <div className="mt-1 flex items-center gap-1.5 text-left text-[11px]">
+                <span className="shrink-0 bg-gold px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-black">
+                  lead
+                </span>
+                <span className="truncate text-zinc-200">{lead?.name ?? "no lead"}</span>
               </div>
 
               <div className="mt-2.5 flex items-center gap-2">

@@ -109,7 +109,12 @@ function TeamDetail({
             {team.name}
           </h2>
           <p className="text-[12px] text-zinc-400">{team.tagline}</p>
-          <p className="mt-0.5 text-[11px] text-zinc-600">led by {lead?.name ?? "no lead"}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span className="shrink-0 bg-gold px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-black">
+              lead
+            </span>
+            <span className="truncate">{lead?.name ?? "no lead"}</span>
+          </p>
         </div>
       </div>
 
@@ -128,6 +133,7 @@ function TeamDetail({
           const pct = m.dailyGoal
             ? Math.round((m.dailyDone / m.dailyGoal) * 100)
             : 0;
+          const isLead = lead?.id === m.id || m.role === "lead";
           return (
             <button
               key={m.id}
@@ -135,7 +141,11 @@ function TeamDetail({
                 onSelect(m.id);
                 onFocus(m.id);
               }}
-              className="flex w-full items-center gap-2.5 border border-pewter2 bg-pewter px-2.5 py-2 text-left transition-colors hover:border-pewter3"
+              className={`flex w-full items-center gap-2.5 border px-2.5 py-2 text-left transition-colors ${
+                isLead
+                  ? "border-gold/70 bg-gold/10 hover:border-gold"
+                  : "border-pewter2 bg-pewter hover:border-pewter3"
+              }`}
             >
               <span
                 className="flex h-7 w-7 shrink-0 items-center justify-center text-[11px] font-semibold text-zinc-100"
@@ -148,19 +158,17 @@ function TeamDetail({
                   <span className="truncate text-[12px] font-medium text-zinc-100">
                     {m.name}
                   </span>
+                  {isLead ? (
+                    <span className="shrink-0 bg-gold px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-black">
+                      lead
+                    </span>
+                  ) : null}
                   <span
                     className="h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ background: memberStatusColor[m.status] }}
                   />
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
-                  <span className="truncate">{m.role}</span>
-                  {lead?.id === m.id || m.role === "lead" ? (
-                    <span className="shrink-0 border border-gold/40 bg-gold/10 px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-gold">
-                      lead
-                    </span>
-                  ) : null}
-                </div>
+                <div className="truncate text-[11px] text-zinc-400">{m.role}</div>
                 <div className="mt-1 flex items-center gap-1.5">
                   <div className="h-[3px] flex-1 overflow-hidden bg-pewter2">
                     <div className="h-full bg-gold" style={{ width: `${pct}%` }} />
@@ -217,7 +225,7 @@ function MemberDetail({ org, member }: { org: Org; member: Member }) {
           <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
             <span>{member.role}</span>
             {member.role === "lead" ? (
-              <span className="border border-gold/40 bg-gold/10 px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-gold">
+              <span className="bg-gold px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-black">
                 lead
               </span>
             ) : null}
